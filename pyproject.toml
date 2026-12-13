@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tkg-toolkit"
+version = "0.1.0"
+description = "Time-filtered evaluation of recurrence in temporal knowledge graphs"
+requires-python = ">=3.10"
+readme = "README.md"
+license = {file = "LICENSE"}
+
+[project.scripts]
+tkg-eval = "tkg_toolkit.cli:main"
+
+[tool.setuptools]
+packages = ["tkg_toolkit"]
