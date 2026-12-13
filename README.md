@@ -2,17 +2,23 @@
 
 Evaluate how far historical event frequency alone can predict a future tail entity. Use this CPU-only reference alongside a learned forecaster to check the effect of history updates, simultaneous answers and score ties.
 
-## Install and run
+## Quick start
 
 From a checkout, use Python 3.10 or later in a virtual environment. The installed toolkit has no runtime dependencies.
 
 ```sh
+git clone --branch v0.1.1 https://github.com/Yzm031024/tkg-toolkit.git
+cd tkg-toolkit
 python -m pip install .
 tkg-eval examples/train.tsv examples/test.tsv
 tkg-eval examples/train.tsv examples/test.tsv --frozen
 ```
 
 Input is UTF-8 TSV without a header. Supply head, relation, tail and integer timestamp in that order. Rows may arrive out of order. The JSON report includes raw input hashes, duplicate counts, package version and history policy. The two example queries yield MRR 0.5333333333333333 online and 0.4 frozen.
+
+The online example observes the first test timestamp before predicting the second. Comparing both reports shows how much access to recent events changes the result with identical queries and candidates. The [ICEWS14 comparison](#icews14-test-period-comparison) runs this control on real data.
+
+See the [roadmap](ROADMAP.md) for planned checks and [citation metadata](CITATION.cff) for research use.
 
 ## Evaluation protocol and API
 

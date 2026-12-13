@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this software version when reporting results."
+title: "tkg-toolkit"
+type: software
+authors:
+  - name: "Yzm031024"
+version: "0.1.1"
+license: MIT
+repository-code: "https://github.com/Yzm031024/tkg-toolkit"
+url: "https://github.com/Yzm031024/tkg-toolkit/releases/tag/v0.1.1"
