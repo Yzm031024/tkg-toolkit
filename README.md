@@ -39,3 +39,20 @@ Download [TLogic's ICEWS14 training file at the pinned revision](https://raw.git
 [TGB 2.0](https://arxiv.org/abs/2406.09639) studies realistic, reproducible forecasting benchmarks. [TKG-Forecasting-Evaluation](https://github.com/nec-research/TKG-Forecasting-Evaluation) compares methods across datasets. This package focuses on a small, inspectable reference for one baseline and one explicit candidate policy.
 
 The library in `tkg_toolkit/evaluation.py` uses sparse per-query score counts, including an implicit zero-score bucket. Data and history must fit in RAM. File parsing and experiment reports live in `tkg_toolkit/cli.py`. Runnable inputs are under `examples/` and the enumeration-based correctness check is under `tests/`. See [contributing](CONTRIBUTING.md) and [release history](CHANGELOG.md). MIT licensed.
+
+### ICEWS14 test-period comparison
+
+Download train.txt, valid.txt and test.txt from the [pinned TLogic dataset directory](https://github.com/liu-yushan/TLogic/tree/9f6ffa3cc5c112226dc2537983b6bb33d4ef295e/data/icews14). Run:
+
+```sh
+python examples/icews14_test.py train.txt valid.txt test.txt
+```
+
+Both runs initialize frequency counts and the candidate vocabulary from training and validation. Of 13,222 test rows, 672 have unseen endpoints. We evaluate 12,550 eligible facts against 6,710 entities. Online updates occur only after the entire timestamp and include eligible facts only.
+
+| History | Filtered tail MRR | Hits@10 | Previously observed facts |
+| --- | ---: | ---: | ---: |
+| Frozen | 0.319061 | 0.423984 | 5,737 |
+| Online | 0.366805 | 0.497052 | 6,809 |
+
+This comparison isolates access to past test observations under a fixed transductive vocabulary. Cross-paper comparisons require matching the history policy, candidate set, prediction direction and filtering rules.
